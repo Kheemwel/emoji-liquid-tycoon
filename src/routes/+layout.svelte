@@ -1,9 +1,21 @@
 <script lang="ts">
-	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
+  import "./layout.css";
+  import { pwaInfo } from "virtual:pwa-info";
+  import { useRegisterSW } from "virtual:pwa-register/svelte";
 
-	let { children } = $props();
+  let { children } = $props();
+
+  const { needRefresh, updateServiceWorker } = useRegisterSW({
+    onRegistered(r) {
+      // console.log('SW Registered');
+    },
+    onRegisterError(error) {
+      // console.error('SW Registration error', error);
+    },
+  });
 </script>
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head>
+  {@html pwaInfo?.webManifest.linkTag}
+</svelte:head>
 {@render children()}
